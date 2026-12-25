@@ -12,15 +12,13 @@ TODO(markklimenko120-del) implement functions for geting raw input from:
 #include "utils.h"
 
 int getPrompt(void);
-int readLine(string *buf, size_t *cap, size_t *len, FILE *fp);
+int readLine(string *buf);
 
 int 
 interactiveMode(string *buf)
 {
-    size_t cap = 0;
-    size_t len = 0;
     getPrompt();
-    return readLine(buf, &cap, &len, stdin);
+    return readLine(buf);
 }
 
 int getPrompt(void)
@@ -33,34 +31,19 @@ int getPrompt(void)
     return 0;
 }
 
-int readLine(string *buf, size_t *cap, size_t *len, FILE *fp)
+int readLine(string *buf) 
 {
-    string tmp = NULL;
-    size_t tmp_cap = 0;
+    string tmp_buf = NULL;
     ssize_t nread = 0;
+    size_t tmp_cap = 0;
+    if ((nread = getline((char **)&tmp_buf, &tmp_cap, stdin)) == -1) goto _error;
+    if ((*buf = malloc(nread + 1)) == NULL) goto _error;
+    memcpy(*buf, tmp_buf, (size_t)nread);
+    (*buf)[nread] = '\0';
     
-    nread = getline((char **)&tmp, &tmp_cap, fp);
-    if (nread == -1) goto _error;
-    
-    size_t need = *len + (size_t)nread + 1;
-    if (need > *cap) {
-        size_t new_cap = *cap ? *cap : 128;
-        while (new_cap < need)
-            new_cap *= 2;
-        string p = realloc(*buf, new_cap);
-        if (!p) goto _error;
-        *buf = p;
-        *cap = new_cap;
-    }
-    
-    memcpy(*buf + *len, tmp, (size_t)nread);
-    *len += (size_t)nread;
-    (*buf)[*len] = '\0';
-    
-    free(tmp);
+    free(tmp_buf);
     return 0;
     _error:
-    free(tmp);
+    free(tmp_buf);
     return -1;
 }
-
