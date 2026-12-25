@@ -1,3 +1,4 @@
 build/
 test_not_interactive.sh
 fsh
+test.sh
