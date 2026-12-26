@@ -4,7 +4,7 @@
 CC := clang
 CFLAGS := -std=c99 -Wall -Wextra -g -O0 
 CINCLUDE := -Iinclude
-OBJS := build/main.o build/input.o
+OBJS := build/main.o build/input.o build/utils.o
 
 fsh: $(OBJS)
 	$(CC) -o $@ $^

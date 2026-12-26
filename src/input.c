@@ -60,7 +60,7 @@ int readLine(string *buf, FILE *fp)
     ssize_t nread = 0;
     size_t tmp_cap = 0;
     if ((nread = getline((char **)&tmp_buf, &tmp_cap, fp)) == -1) goto _error;
-    if ((*buf = malloc(nread + 1)) == NULL) goto _error;
+    if ((*buf = sh_malloc(nread + 1)) == NULL) goto _error;
     memcpy(*buf, tmp_buf, (size_t)nread);
     (*buf)[nread] = '\0';
     
@@ -90,13 +90,13 @@ off_t scriptSize(int fd)
 int openScript(c_string script_name)
 {
     int fd = open((char *)script_name, O_RDONLY);
-    if (fd == -1) fprintf(stderr, "error: cannot open script\n");
+    if (fd == -1) perror("not open");
     return fd;
 }
 
 FILE * fdopenScript(int fd)
 {
     FILE *fp = fdopen(fd, "r");
-    if (fp == NULL) fprintf(stderr, "error: cannot create FILE from fd");
+    if (fp == NULL) perror("not fdopen");
     return fp;
 }
