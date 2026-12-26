@@ -6,7 +6,7 @@ Inputer geting **a raw input** from *file/stdin*
 
 ## Output
 
-Inputer returning **simple C-string** up to EOF from *a raw input*
+Inputer returning **simple C-string** up to \n from *a raw input*
 
 ## Error-Output
 
