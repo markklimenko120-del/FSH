@@ -1,4 +1,6 @@
 build/
-test_not_interactive.sh
 fsh
+fsh-gdb
+fsh-san
 test.sh
+test_*

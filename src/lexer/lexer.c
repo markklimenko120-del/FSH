@@ -4,9 +4,12 @@
 #include "lexer.h"
 #include "operator.h"
 
+token * createToken(token_t type, token_data data, size_t line, size_t col);
+string skipSpaces(c_string s);
+
 token ** getTokens(c_string buf);
 
-token * createToken(token_type type, token_data data, size_t line, size_t col)
+token * createToken(token_t type, token_data data, size_t line, size_t col)
 {
     token *tkn = sh_malloc(sizeof(token));
     tkn->type = type;
@@ -14,4 +17,10 @@ token * createToken(token_type type, token_data data, size_t line, size_t col)
     tkn->line = line;
     tkn->col = col;
     return tkn;
+}
+
+string skipSpaces(c_string s)
+{
+    for (; *s && sh_isspace(*s); s++) {}
+    return (string)s;
 }
