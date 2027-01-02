@@ -28,14 +28,14 @@ typedef enum
 typedef enum {
     SEG_END = -1,
     SEG_LITERAL,
+    SEG_TILDE,
+    SEG_PARAM,
     SEG_SINGLE_QUOTES,
     SEG_DOUBLE_QUOTES,
     SEG_ESCAPED,
-    SEG_PARAM,
     SEG_CMDSUB,
     SEG_CMDSUB_BACKTICK,
     SEG_ARITH,
-    SEG_TILDE,
 } seg_t;
 
 typedef struct
